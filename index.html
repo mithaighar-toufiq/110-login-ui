@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#110 Login UI — Beginner</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap">
+<aside class="side">
+<svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="20" r="11" fill="none" stroke="#f2b234" stroke-width="3.5"/><path d="M8 52c3-11 11-16 21-16s18 5 21 16" fill="none" stroke="#f2b234" stroke-width="3.5" stroke-linecap="round"/></svg>
+<h1>#110 Login UI</h1><div class="tag">Beginner &middot; TOUSI 152 Projects</div>
+<ul><li>Sign up and log in, fully working</li><li>Password stored only as a SHA-256 hash</li><li>Remember-me session on this device</li><li>Nothing leaves your browser</li></ul>
+</aside>
+<section class="formSide" id="authPanel">
+<div class="tabs"><button id="tabLogin" class="on">Log in</button><button id="tabSignup">Sign up</button></div>
+<h2 id="formTitle">Welcome back</h2>
+<p class="sub" id="formSub">Log in with the account you created here.</p>
+<form id="authForm" novalidate>
+<div id="nameField" hidden><label for="name">Your name</label>
+<input type="text" id="name" autocomplete="name" placeholder="e.g. Toufiq"></div>
+<label for="email">Email</label>
+<input type="email" id="email" autocomplete="email" placeholder="you@example.com">
+<label for="password">Password</label>
+<div class="pwRow"><input type="password" id="password" autocomplete="current-password" placeholder="Your password">
+<button type="button" id="togglePw">Show</button></div>
+<p class="hint" id="pwHint" hidden>At least 8 characters, with a letter and a number.</p>
+<div class="rowBetween" id="loginExtras">
+<label class="check" style="margin:0"><input type="checkbox" id="remember"> Remember me on this device</label>
+</div>
+<p class="err" id="err" role="alert"></p><p class="ok" id="ok"></p>
+<button class="submit" id="submitBtn" type="submit">Log in</button>
+</form>
+<div class="demoNote"><b>Demo only:</b> accounts live in this browser's local storage, not on a server. Passwords are hashed with SHA-256 (WebCrypto) before storage, but a real product needs a server, salted slow hashing (bcrypt/argon2), and password reset by email. Do not reuse a real password here.</div>
+</section>
+<section class="dash" id="dashPanel" hidden>
+<div class="avatar" id="avatar">T</div>
+<h2 id="dashHello">Hello</h2>
+<p class="sub">You are logged in. This dashboard exists only in this browser tab's local demo.</p>
+<div class="statGrid">
+<div class="stat"><div class="n" id="dashEmail">—</div><div class="l">Email</div></div>
+<div class="stat"><div class="n" id="dashSince">—</div><div class="l">Account created</div></div>
+<div class="stat"><div class="n" id="dashLogins">0</div><div class="l">Times logged in</div></div>
+<div class="stat"><div class="n" id="dashSession">—</div><div class="l">Session</div></div>
+</div>
+<button class="logout" id="logout">Log out</button>
+</section>
+</div>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body></html>
